@@ -15,9 +15,9 @@ class DATA_PT_skp_copy_customization(bpy.types.Panel):
     
     def draw(self, context):
         if context.object.data.shape_keys:
-            cc = context.object.data.shape_keys.shape_keys_plus.copy_customization
+            cc = context.object.data.shape_keys.shape_keys_tools.copy_customization
         else:
-            cc = context.scene.shape_keys_plus.copy_customization
+            cc = context.scene.shape_keys_tools.copy_customization
             self.layout.enabled = False
         
         flow = self.layout.column_flow(columns=2, align=True)

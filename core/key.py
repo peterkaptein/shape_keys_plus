@@ -5,14 +5,19 @@ from bpy.app.translations import pgettext_data
 from .. import core
 from .. import memory
 
+MIRROR_USE_TOPOLOGY=2
 
 def is_folder(key):
     return key.vertex_group.startswith(core.folder.blocks['prefix']['id'] + ".")
 
 
 def is_selected(key):
-    return str(key.id_data.key_blocks.find(key.name)) in key.id_data.shape_keys_plus.selections
 
+
+    return str(key.id_data.key_blocks.find(key.name)) in key.id_data.shape_keys_tools.selections
+
+def has_bookmark(key):
+    return str(key.id_data.key_blocks.find(key.name)) in key.id_data.shape_keys_tools.bookmarks 
 
 def get_selected_indices():
     obj = bpy.context.active_object
@@ -20,15 +25,28 @@ def get_selected_indices():
     if not obj or not obj.data.shape_keys:
         return []
     
-    selections = obj.data.shape_keys.shape_keys_plus.selections
+    selections = obj.data.shape_keys.shape_keys_tools.selections
     
     return sorted(int(x.name) for x in selections if x.name.isdigit())
 
+def get_bookmarked_indices():
+    obj = bpy.context.active_object
+        
+    if not obj or not obj.data.shape_keys:
+        return []
+    selections = obj.data.shape_keys.shape_keys_tools.bookmarks
+
+    return sorted(int(x.name) for x in selections if x.name.isdigit())
+    
 
 def get_selected():
     """Returns a list of selected bpy.types.ShapeKey."""
     # Requires no existence check, because the same one already exists in get_selected_indices().
     return [bpy.context.active_object.data.shape_keys.key_blocks[index] for index in get_selected_indices()]
+def get_bookmarked():
+    """Returns a list of selected bpy.types.ShapeKey."""
+    # Requires no existence check, because the same one already exists in get_selected_indices().
+    return [bpy.context.active_object.data.shape_keys.key_blocks[index] for index in get_bookmarked_indices()]
 
 
 def get_driver(key, fcurve=False):
@@ -89,7 +107,7 @@ def select(i, v):
     obj = bpy.context.active_object
     shape_keys = obj.data.shape_keys
     key_blocks = shape_keys.key_blocks
-    selections = shape_keys.shape_keys_plus.selections
+    selections = shape_keys.shape_keys_tools.selections
     
     if type(i) == bpy.types.ShapeKey:
         key = i
@@ -113,13 +131,45 @@ def select(i, v):
         while i in selections:
             selections.remove(selections.find(i))
 
+def select_bookmark(i, v):
+    obj = bpy.context.active_object
+    shape_keys = obj.data.shape_keys
+    key_blocks = shape_keys.key_blocks
+    selections = shape_keys.shape_keys_tools.bookmarks
+    
+    if type(i) == bpy.types.ShapeKey:
+        key = i
+        i = key_blocks.find(key.name)
+    elif type(i) == str:
+        assert i in key_blocks, "Invalid name given for shape key selection."
+        key = key_blocks[i]
+        i = key_blocks.find(key.name)
+    elif type(i) == int:
+        key = core.utils.get(key_blocks, i, None)
+        assert key, "Invalid index given for shape key selection."
+    
+    if i <= 0:
+        return
+    
+    i = str(i)
+    
+    if v:
+        core.utils.get(selections, i, selections.add()).name = i
+    else:
+        while i in selections:
+            selections.remove(selections.find(i))
 
 def deselect()->list[str]:
     """Deselects all shape keys and returns a list of names to be passed as the argument to reselect()."""
     selections = [key.name for key in get_selected()]
-    bpy.context.active_object.data.shape_keys.shape_keys_plus.selections.clear()
+    bpy.context.active_object.data.shape_keys.shape_keys_tools.selections.clear()
     return selections
 
+def deselect_bookmark()->list[str]:
+    """Deselects all shape keys and returns a list of names to be passed as the argument to reselect()."""
+    selections = [key.name for key in get_selected()]
+    bpy.context.active_object.data.shape_keys.shape_keys_tools.bookmarks.clear()
+    return selections
 
 def reselect(selections):
     """Selects the shape keys from the list of names in `selections`, such as those returned by deselect()."""
@@ -134,7 +184,7 @@ def copy(original_key, mirror=0, custom=False):
     shape_keys = obj.data.shape_keys
     key_blocks = shape_keys.key_blocks
     anim = shape_keys.animation_data
-    cc = obj.data.shape_keys.shape_keys_plus.copy_customization
+    cc = obj.data.shape_keys.shape_keys_tools.copy_customization
     is_folder = core.key.is_folder(original_key)
     
     # Store original values.

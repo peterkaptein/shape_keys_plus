@@ -13,8 +13,8 @@ class OBJECT_MT_skp_shape_key_parent(bpy.types.Menu):
         layout = self.layout
         tree=memory.tree
         
-        if core.key.get_selected_indices():
-            layout.enabled = False
+        # if core.key.get_selected_indices():
+        #     layout.enabled = False
         
         active_key = context.object.active_shape_key
         
@@ -26,7 +26,9 @@ class OBJECT_MT_skp_shape_key_parent(bpy.types.Menu):
             forbiddenFolders = [active_key.name]+activeTreeNode.getChildrenNames(folderOnly=True,recursive=True)
             if activeTreeNode.hasParents():
                 parentName=activeTreeNode.parent.name
-                forbiddenFolders+=[parentName]
+
+                if activeTreeNode.parent.hasParents():
+                    forbiddenFolders+=[parentName]
 
                 # New folder
                 op = layout.operator(

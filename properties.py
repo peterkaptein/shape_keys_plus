@@ -1,7 +1,8 @@
 import bpy
-
+from pathlib import Path
 from . import core
 
+MY_ADDON_DIR = Path(__file__).resolve().parent
 
 class CopyCustomization(bpy.types.PropertyGroup):
     def get_slider_min(self):
@@ -21,7 +22,8 @@ class CopyCustomization(bpy.types.PropertyGroup):
     
     def set_value(self, v):
         self['value'] = max(self.get('slider_min', 0.0), min(v, self.get('slider_max', 1.0)))
-    
+
+    greyout_non_selected_items: bpy.props.BoolProperty(name="Greayout non selected items")
     use_data: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_data.name'])
     use_slider_min: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_slider_min.name'])
     use_slider_max: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_slider_max.name'])
@@ -31,6 +33,9 @@ class CopyCustomization(bpy.types.PropertyGroup):
     use_interpolation: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_interpolation.name'])
     use_mute: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_mute.name'])
     use_driver: bpy.props.BoolProperty(name=core.strings['properties.CopyCustomization.use_driver.name'])
+
+    add_to_copies_folder: bpy.props.BoolProperty(name="To mirrored folder", description="Copies selected keys to folders with their older mirrored versions", default=True)
+    replacecopies: bpy.props.BoolProperty(name="Replace older version(s)", description="If false: older mirrored versions are muted and are marked with '_old'", default=True)
     
     data: bpy.props.StringProperty(name=core.strings['properties.CopyCustomization.data.name'])
     
@@ -80,6 +85,10 @@ class KeyProperties(bpy.types.PropertyGroup):
     selections: bpy.props.CollectionProperty(
         type=bpy.types.PropertyGroup,
         name=core.strings['Selections'])
+
+    bookmarks: bpy.props.CollectionProperty(
+            type=bpy.types.PropertyGroup,
+            name=core.strings['Selections'])
     
     copy_customization: bpy.props.PointerProperty(
         type=CopyCustomization,
@@ -151,10 +160,20 @@ class SceneProperties(bpy.types.PropertyGroup):
         name=core.strings['properties.SceneProperties.show_filtered_folder_contents.name'],
         description=core.strings['properties.SceneProperties.show_filtered_folder_contents.description'],
         default=True)
+
+    show_selected: bpy.props.BoolProperty(
+        name="Show selected only",
+        description="Only show selected items",
+        default=False)
     
     shape_key_limit_to_active: bpy.props.BoolProperty(
         name=core.strings['properties.SceneProperties.shape_key_limit_to_active.name'],
         description=core.strings['properties.SceneProperties.shape_key_limit_to_active.description'],
+        default=False)
+    
+    shape_key_limit_to_favorites: bpy.props.BoolProperty(
+        name="Limmit shape keys to favorites",
+        description="Onlly show content of folders that are marked as favorite",
         default=False)
     
     filter_active_threshold: bpy.props.FloatProperty(
@@ -175,3 +194,14 @@ class SceneProperties(bpy.types.PropertyGroup):
     copy_customization: bpy.props.PointerProperty(
         type=CopyCustomization,
         name=core.strings['properties.KeyProperties.copy_customization.name'])
+
+    overwrite_existing:bpy.props.BoolProperty(
+        name="Overwerite existing shape keys",
+        description="Overwrites existing shape keys in target object. Otherwise create new shapekey.",
+        default=True)
+
+    copy_folder_structure:bpy.props.BoolProperty(
+        name="Copy folder structure",
+        description="Copies folder structure in which transferred shape keys are placed. Otherwise places all transferred keys in root.",
+        default=True)
+

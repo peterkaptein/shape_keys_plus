@@ -1,17 +1,20 @@
 import bpy
 
 from .. import memory
-from ..memory import PkTree
+from ..memory import TREE_BACKUP_OLD, TREE_STORE_NAME, TREE_STORE_NAME_COPY, PkTree
 
-TREE_STORE_NAME_COPY = "pk_shape_keys_tree_copy"
-TREE_STORE_NAME = "pk_shape_keys_tree"
 
 def saveShapekeyFolderStructure():
     import bpy
 
     active = bpy.context.active_object
 
-    active[TREE_STORE_NAME_COPY] = active[TREE_STORE_NAME]
+    memory.tree.saveTree()
+
+    active_tree=active[TREE_STORE_NAME]
+
+    active[TREE_STORE_NAME_COPY] =active_tree
+    active[TREE_BACKUP_OLD]=False
     
 def restoreShapekeyFolderStructure():
     import bpy
@@ -21,19 +24,25 @@ def restoreShapekeyFolderStructure():
     saved=active[TREE_STORE_NAME_COPY]
 
     if saved:
-        active[TREE_STORE_NAME] = active[TREE_STORE_NAME_COPY]
+        stored_tree= active[TREE_STORE_NAME_COPY]
+        active[TREE_STORE_NAME] =stored_tree
+
+        memory.tree.init(active)
+        
         return
 
     print("Not restored. No tree saved")
 
 class SaveFolderStrue(bpy.types.Operator):
     bl_idname = "wm.sk_savestru"
-    bl_label = "Save folder structure"
+    bl_label = "Backup folder structure"
     bl_description="Make a backup of the folder structure in case of failure"
     bl_options = {"REGISTER", "UNDO"}
 
     def execute(self, context):
         saveShapekeyFolderStructure()
+
+        self.report({'INFO'}, "Folder structure is saved as a backup")
         
         return {'FINISHED'}
 

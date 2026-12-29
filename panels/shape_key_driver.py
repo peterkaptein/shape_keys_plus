@@ -7,7 +7,7 @@ class DATA_PT_skp_shape_key_driver(bpy.types.Panel):
     bl_label = core.strings['Driver']
     bl_space_type = 'PROPERTIES'
     bl_region_type = 'WINDOW'
-    bl_parent_id = 'DATA_PT_shape_keys_plus'
+    bl_parent_id = 'DATA_PT_shape_keys_tools'
     bl_context = 'data'
     
     @classmethod
@@ -26,16 +26,24 @@ class DATA_PT_skp_shape_key_driver(bpy.types.Panel):
         key_blocks = shape_keys.key_blocks
         key = obj.active_shape_key
         
-        return key and not core.key.is_folder(key) and key.name != key_blocks[0].name and core.key.get_driver(key)
+        return False and key and not core.key.is_folder(key) and key.name != key_blocks[0].name and core.key.get_driver(key)
     
     def draw(self, context):
-        layout = self.layout
-        
+        draw_drivers(self.layout, context)
+
+
+def draw_drivers(layout, context):
+    
         obj = context.object
-        shape_keys = obj.data.shape_keys
         active_key = obj.active_shape_key
+
+        if not active_key:
+            return
         
         driver = core.key.get_driver(active_key)
+
+        if not driver:
+            return
         
         row = layout.row()
         row.label(text=core.strings['Type'] + ":", translate=False)

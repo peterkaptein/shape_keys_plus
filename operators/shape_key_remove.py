@@ -1,21 +1,23 @@
 import bpy
 
-from .. import core
-from .. import memory
-from ..memory import TreeNode, PkTree
+from .. import core, memory
+from ..DAZ_helpers.utils.selected_object_functions import make_active  # type: ignore
+from ..memory import TreeNode
+
 
 class OBJECT_OT_skp_shape_key_remove(bpy.types.Operator):
     bl_idname = 'object.skp_shape_key_remove'
     bl_label = core.strings['operators.ShapeKeyRemove.bl_label']
     bl_description = core.strings['operators.ShapeKeyRemove.bl_description']
     bl_options = {'REGISTER', 'UNDO'}
+    active_object=None
     
     type: bpy.props.EnumProperty(
         items=(
             ('DEFAULT', "", ""),
             ('CLEAR', "", ""),
             ('DEFAULT_SELECTED', "", "")
-        ),
+        ),  # type: ignore
         default='DEFAULT',
         options={'HIDDEN'})
     
@@ -24,6 +26,8 @@ class OBJECT_OT_skp_shape_key_remove(bpy.types.Operator):
         return context.object.mode != 'EDIT' and context.object.data.shape_keys
     
     def execute(self, context):
+        make_active(self.active_object)
+
         obj = bpy.context.active_object
         shape_keys = obj.data.shape_keys
         key_blocks = shape_keys.key_blocks
@@ -75,7 +79,7 @@ class OBJECT_OT_skp_shape_key_remove(bpy.types.Operator):
             for name in selections:
                 index = key_blocks.find(name)
                 
-                if index == -1:
+                if index == -1 or index>=len(key_blocks):
                     continue
 
                 obj.active_shape_key_index = key_blocks.find(name) + core.folder.get_capacity(key_blocks[name])

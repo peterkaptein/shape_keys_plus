@@ -26,7 +26,7 @@ _strings_src = {
     'Object %s': "Object %s",
     'Bone': "Bone",
     
-    # shape_keys_plus/core/folder.py
+    # shape_keys_tools/core/folder.py
     'icon_pair[Outliner]': "Outliner",
     'icon_pair[Bold]': "Bold",
     'icon_pair[Wire]': "Wire",
@@ -61,7 +61,7 @@ _strings_src = {
     'icon_pair[Switch]': "Switch",
     'icon_pair[Good Read]': "Good Read",
     
-    # shape_keys_plus/menus/folder_icon.py
+    # shape_keys_tools/menus/folder_icon.py
     'menus.FolderIcon.bl_label': "Set Folder Icon",
     'menus.folder_icon.draw_menu.operator[%s (Default)]': "\"%s\" (Default)",
     'menus.folder_icon.draw_menu.operator[Swap (Active)]': "Swap (Active)",
@@ -69,12 +69,12 @@ _strings_src = {
     'menus.folder_icon.draw_menu.menu[Special]': "Special",
     'menus.folder_icon.draw_menu.menu[Miscellaneous]': "Miscellaneous",
     
-    # shape_keys_plus/menus/shape_key_add_context_menus.py
+    # shape_keys_tools/menus/shape_key_add_context_menus.py
     'menus.ShapeKeyAddContextMenu.bl_label': "Shape Key Add Specials",
     'menus.ShapeKeyAddContextMenu.draw.operator[New Shape From Mix]': "New Shape From Mix",
     'menus.ShapeKeyAddContextMenu.draw.operator[New Folder]': "New Folder",
     
-    # shape_keys_plus/menus/shape_key_copy_context_menus.py
+    # shape_keys_tools/menus/shape_key_copy_context_menus.py
     'menus.ShapeKeyCopyContextMenu.bl_label': "Shape Key Copy Specials",
     'menus.ShapeKeyCopyContextMenu.draw.operator[Copy Shape Key, Mirrored]': "Copy Shape Key, Mirrored",
     'menus.ShapeKeyCopyContextMenu.draw.operator[Copy Shape Key, Mirrored (Topology)]':
@@ -83,13 +83,13 @@ _strings_src = {
     
     'menus.ShapeKeyCopyContextMenuSelected.draw.operator[Copy Shape Key]': "Copy Shape Key",
     
-    # shape_keys_plus/menus/shape_key_other_context_menus.py
+    # shape_keys_tools/menus/shape_key_other_context_menus.py
     'menus.ShapeKeyOtherContextMenu.bl_label': "Other Shape Key Specials",
     'menus.ShapeKeyOtherContextMenu.draw.menu[Set Parent...]': "Set Parent...",
     'menus.ShapeKeyOtherContextMenu.draw.operator[Mirror Shape Key]': "Mirror Shape Key",
     'menus.ShapeKeyOtherContextMenu.draw.operator[Mirror Shape Key (Topology)]': "Mirror Shape Key (Topology)",
     
-    # shape_keys_plus/menus/shape_key_parent.py
+    # shape_keys_tools/menus/shape_key_parent.py
     'menus.ShapeKeyParent.bl_label': "Set Parent",
     'menus.ShapeKeyParent.draw.operator[New Folder]': "New Folder",
     'menus.ShapeKeyParent.draw.operator[Unparent from "%s"]': "Unparent from \"%s\"",
@@ -97,17 +97,17 @@ _strings_src = {
     'menus.ShapeKeyParentSelected.draw.operator[Unparent from Parent]': "Unparent from Parent",
     'menus.ShapeKeyParentSelected.draw.operator[Unparent from Root]': "Unparent from Root",
     
-    # shape_keys_plus/menus/shape_key_remove_context_menus.py
+    # shape_keys_tools/menus/shape_key_remove_context_menus.py
     'menus.ShapeKeyRemoveContextMenu.bl_label': "Shape Key Remove Specials",
     'menus.ShapeKeyRemoveContextMenu.draw.operator[Delete All Shape Keys]': "Delete All Shape Keys",
     
     'menus.ShapeKeyRemoveContextMenuSelected.draw.operator[Remove Shape Key]': "Remove Shape Key",
     
-    # shape_keys_plus/operators/driver_update.py
+    # shape_keys_tools/operators/driver_update.py
     'operators.DriverUpdate.bl_label': "Update Driver",
     'operators.DriverUpdate.bl_description': "Force update this driver",
     
-    # shape_keys_plus/operators/folder_icon.py
+    # shape_keys_tools/operators/folder_icon.py
     'operators.ActiveFolderIcon.bl_label': "Set Active Folder Icon",
     'operators.ActiveFolderIcon.bl_description': "Sets the active folder's icon",
     'operators.ActiveFolderIcon.swap.name': "Swap",
@@ -116,7 +116,7 @@ _strings_src = {
     'operators.DefaultFolderIcon.bl_description': "Sets the default folder icon",
     'operators.DefaultFolderIcon.swap.name': "Swap",
     
-    # shape_keys_plus/operators/folder_mutate.py
+    # shape_keys_tools/operators/folder_mutate.py
     'operators.FolderMutate.bl_label': "Mutate Folder",
     'operators.FolderMutate.bl_description': "Manually edit raw folder data",
     'operators.FolderMutate.children.name': "Children",
@@ -128,30 +128,30 @@ _strings_src = {
     'operators.FolderMutate.icons.description':
         "The pair of icons used when the folder is expanded or collapsed. 0 = default, negative = swapped",
     
-    # shape_keys_plus/operators/folder_toggle.py
+    # shape_keys_tools/operators/folder_toggle.py
     'operators.FolderToggle.bl_label': "Expand/Collapse",
     'operators.FolderToggle.bl_description': "Show or hide this folder's children",
     
-    # shape_keys_plus/operators/folder_ungroup.py
+    # shape_keys_tools/operators/folder_ungroup.py
     'operators.FolderUngroup.bl_label': "Ungroup Folder",
     'operators.FolderUngroup.bl_description': "Delete this folder without deleting its children",
     
-    # shape_keys_plus/operators/shape_key_add.py
+    # shape_keys_tools/operators/shape_key_add.py
     'operators.ShapeKeyAdd.bl_label': "Add Shape Key",
     'operators.ShapeKeyAdd.bl_description': "Adds new shape key to the object",
     
-    # shape_keys_plus/operators/shape_key_copy.py
+    # shape_keys_tools/operators/shape_key_copy.py
     'operators.ShapeKeyCopy.bl_label': "Copy Shape Key",
     'operators.ShapeKeyCopy.bl_description': "Copies active or selected shape key(s)",
     
-    # shape_keys_plus/operators/shape_key_mirror.py
+    # shape_keys_tools/operators/shape_key_mirror.py
     'operators.ShapeKeyMirror.bl_label': "Mirror Shape Key",
     'operators.ShapeKeyMirror.bl_description': "Mirrors the active or selected shape key(s) along the local X axis",
     'operators.ShapeKeyMirror.use_topology.name': "Topology Mirror",
     'operators.ShapeKeyMirror.use_topology.description':
         "Use topology based mirroring (for when both sides of mesh have matching, unique topology)",
     
-    # shape_keys_plus/operators/shape_key_move.py
+    # shape_keys_tools/operators/shape_key_move.py
     'operators.ShapeKeyMove.bl_label': "Move Shape Key",
     'operators.ShapeKeyMove.bl_description': "Moves active or selected shape key(s) up/down in the list",
     'operators.ShapeKeyMove.type.items[TOP].name': "Top",
@@ -159,7 +159,7 @@ _strings_src = {
     'operators.ShapeKeyMove.type.items[DOWN].name': "Down",
     'operators.ShapeKeyMove.type.items[BOTTOM].name': "Bottom",
     
-    # shape_keys_plus/operators/shape_key_parent.py
+    # shape_keys_tools/operators/shape_key_parent.py
     'operators.ShapeKeyParent.bl_label': "Set Parent",
     'operators.ShapeKeyParent.bl_description': "Sets the parent of the active or selected shape key(s)",
     'operators.ShapeKeyParent.type.items[PARENT].description': "Parents the active shape key to a folder.",
@@ -174,41 +174,41 @@ _strings_src = {
     'operators.ShapeKeyParent.type.items[NEW_SELECTED].description':
         "Creates a new parent folder for the selected shape keys, above the active shape key.",
     
-    # shape_keys_plus/operators/shape_key_remove.py
+    # shape_keys_tools/operators/shape_key_remove.py
     'operators.ShapeKeyRemove.bl_label': "Remove Shape Key",
     'operators.ShapeKeyRemove.bl_description': "Remove active or selected shape key(s) from the object",
     
-    # shape_keys_plus/operators/shape_key_select.py
+    # shape_keys_tools/operators/shape_key_select.py
     'operators.ShapeKeySelect.bl_label': "Select/Deselect Shape Key",
     'operators.ShapeKeySelect.bl_description': "Select this shape key",
     
-    # shape_keys_plus/operators/variable_add.py
+    # shape_keys_tools/operators/variable_add.py
     'operators.VariableAdd.bl_label': "Add Variable",
     'operators.VariableAdd.bl_description': "Add a new variable for this driver",
     
-    # shape_keys_plus/operators/variable_copy.py
+    # shape_keys_tools/operators/variable_copy.py
     'operators.VariableCopy.bl_label': "Copy Variable",
     'operators.VariableCopy.bl_description': "Copy this variable",
     
-    # shape_keys_plus/operators/variable_move.py
+    # shape_keys_tools/operators/variable_move.py
     'operators.VariableMove.bl_label': "Move Variable",
     'operators.VariableMove.bl_description': "Move this variable up/down in the list",
     
-    # shape_keys_plus/operators/variable_remove.py
+    # shape_keys_tools/operators/variable_remove.py
     'operators.VariableRemove.bl_label': "Remove Variable",
     'operators.VariableRemove.bl_description': "Remove variable from the driver",
     
-    # shape_keys_plus/panels/copy_customization.py
+    # shape_keys_tools/panels/copy_customization.py
     'panels.CopyCustomization.bl_label': "Customization",
     'panels.CopyCustomization.draw.operator[Copy]': "Copy",
     'panels.CopyCustomization.draw.operator[Copy, Mirrored]': "Copy, Mirrored",
     'panels.CopyCustomization.draw.operator[Copy, Mirrored (Topology)]': "Copy, Mirrored (Topology)",
     
-    # shape_keys_plus/panels/shape_key_driver.py
+    # shape_keys_tools/panels/shape_key_driver.py
     'panels.ShapeKeyDriver.draw.operator[Add Variable]': "Add Variable",
     'panels.ShapeKeyDriver.draw.operator[Update Driver]': "Update Driver",
     
-    # shape_keys_plus/panels/shape_keys_plus.py
+    # shape_keys_tools/panels/shape_keys_tools.py
     'panels.ShapeKeysPlus.draw.label[Placement]': "Placement",
     'panels.ShapeKeysPlus.draw.prop_menu_enum[Add / Copy]': "Add / Copy",
     'panels.ShapeKeysPlus.draw.prop_menu_enum[Parent]': "Parent",
@@ -227,7 +227,7 @@ _strings_src = {
     'panels.ShapeKeysPlus.draw.label[Range Max]': "Max",
     'panels.ShapeKeysPlus.draw.label[Relative To]': "Blend",
     
-    # shape_keys_plus/__init__.py
+    # shape_keys_tools/__init__.py
     'AddonPreferences.hide_default.name': "Hide Default Panel",
     'AddonPreferences.hide_default.description': "Hide the default \"Shape Keys\" panel",
     'AddonPreferences.default_folder_icon_pair.name': "Style",
@@ -235,7 +235,7 @@ _strings_src = {
     'AddonPreferences.draw.label[Default Folder Icon]': "Default Folder Icon",
     'AddonPreferences.draw.label[Shape Key Icon]': "Shape Key Icon",
     
-    # shape_keys_plus/properties.py
+    # shape_keys_tools/properties.py
     'properties.CopyCustomization.use_data.name': "Use Data",
     'properties.CopyCustomization.use_slider_min.name': "Use Slider Min",
     'properties.CopyCustomization.use_slider_max.name': "Use Slider Max",
@@ -352,7 +352,7 @@ elif language == 'ja_JP':
     strings['Object %s'] = "オブジェクト%s"
     strings['Bone'] = "ボーン"
     
-    # shape_keys_plus/core/folder.py
+    # shape_keys_tools/core/folder.py
     strings['icon_pair[Outliner]'] = "アウトライナー"
     strings['icon_pair[Bold]'] = "ボールド"
     strings['icon_pair[Wire]'] = "ワイヤ"
@@ -387,7 +387,7 @@ elif language == 'ja_JP':
     strings['icon_pair[Switch]'] = "スイッチ"
     strings['icon_pair[Good Read]'] = "いい読み物"
     
-    # shape_keys_plus/menus/folder_icon.py
+    # shape_keys_tools/menus/folder_icon.py
     strings['menus.FolderIcon.bl_label'] = "フォルダにアイコンを付ける"
     strings['menus.folder_icon.draw_menu.operator[%s (Default)]'] = "「%s」（既定）"
     strings['menus.folder_icon.draw_menu.operator[Swap (Active)]'] = "裏返す（アクティブ）"
@@ -395,12 +395,12 @@ elif language == 'ja_JP':
     strings['menus.folder_icon.draw_menu.menu[Special]'] = "特別"
     strings['menus.folder_icon.draw_menu.menu[Miscellaneous]'] = "雑多"
     
-    # shape_keys_plus/menus/shape_key_add_context_menus.py
+    # shape_keys_tools/menus/shape_key_add_context_menus.py
     strings['menus.ShapeKeyAddContextMenu.bl_label'] = "シェイプキー作成の特別"
     strings['menus.ShapeKeyAddContextMenu.draw.operator[New Shape From Mix]'] = "ミックスからシェイプを作成"
     strings['menus.ShapeKeyAddContextMenu.draw.operator[New Folder]'] = "フォルダを作成"
     
-    # shape_keys_plus/menus/shape_key_copy_context_menus.py
+    # shape_keys_tools/menus/shape_key_copy_context_menus.py
     strings['menus.ShapeKeyCopyContextMenu.bl_label'] = "シェイプキー複製の特別"
     strings['menus.ShapeKeyCopyContextMenu.draw.operator[Copy Shape Key, Mirrored]'] = "シェイプキーを鏡像複製"
     strings['menus.ShapeKeyCopyContextMenu.draw.operator[Copy Shape Key, Mirrored (Topology)]'] = \
@@ -409,14 +409,14 @@ elif language == 'ja_JP':
     
     strings['menus.ShapeKeyCopyContextMenuSelected.draw.operator[Copy Shape Key]'] = "シェイプキーを複製"
     
-    # shape_keys_plus/menus/shape_key_other_context_menus.py
+    # shape_keys_tools/menus/shape_key_other_context_menus.py
     strings['menus.ShapeKeyOtherContextMenu.bl_label'] = "雑多特別"
     strings['menus.ShapeKeyOtherContextMenu.draw.menu[Set Parent...]'] = "親を改める..."
     strings['menus.ShapeKeyOtherContextMenu.draw.operator[Mirror Shape Key]'] = "シェイプキーを鏡像反転"
     strings['menus.ShapeKeyOtherContextMenu.draw.operator[Mirror Shape Key (Topology)]'] = \
         "シェイプキーを鏡像反転（トポロジー）"
     
-    # shape_keys_plus/menus/shape_key_parent.py
+    # shape_keys_tools/menus/shape_key_parent.py
     strings['menus.ShapeKeyParent.bl_label'] = "親を改める"
     strings['menus.ShapeKeyParent.draw.operator[New Folder]'] = "新作成フォルダー"
     strings['menus.ShapeKeyParent.draw.operator[Unparent from "%s"]'] = "「%s」親に関係を削除"
@@ -424,17 +424,17 @@ elif language == 'ja_JP':
     strings['menus.ShapeKeyParentSelected.draw.operator[Unparent from Parent]'] = "親に関係を削除"
     strings['menus.ShapeKeyParentSelected.draw.operator[Unparent from Root]'] = "根に関係を削除"
     
-    # shape_keys_plus/menus/shape_key_remove_context_menus.py
+    # shape_keys_tools/menus/shape_key_remove_context_menus.py
     strings['menus.ShapeKeyRemoveContextMenu.bl_label'] = "シェイプキー削除の特別"
     strings['menus.ShapeKeyRemoveContextMenu.draw.operator[Delete All Shape Keys]'] = "全てシェイプキーを削除"
     
     strings['menus.ShapeKeyRemoveContextMenuSelected.draw.operator[Remove Shape Key]'] = "シェイプキーを削除"
     
-    # shape_keys_plus/operators/driver_update.py
+    # shape_keys_tools/operators/driver_update.py
     strings['operators.DriverUpdate.bl_label'] = "ドライバを更新 (Update Driver)"
     strings['operators.DriverUpdate.bl_description'] = "このドライバを強引更新する"
     
-    # shape_keys_plus/operators/folder_icon.py
+    # shape_keys_tools/operators/folder_icon.py
     strings['operators.ActiveFolderIcon.bl_label'] = "アクティブフォルダのアイコンを改める (Set Active Folder Icon)"
     strings['operators.ActiveFolderIcon.bl_description'] = "アクティブフォルダのアイコンを改めます"
     strings['operators.ActiveFolderIcon.swap.name'] = "裏返す"
@@ -443,7 +443,7 @@ elif language == 'ja_JP':
     strings['operators.DefaultFolderIcon.bl_description'] = "フォルダの既定アイコンを改めます"
     strings['operators.DefaultFolderIcon.swap.name'] = "裏返す"
     
-    # shape_keys_plus/operators/folder_mutate.py
+    # shape_keys_tools/operators/folder_mutate.py
     strings['operators.FolderMutate.bl_label'] = "フォルダを変化 (Mutate Folder)"
     strings['operators.FolderMutate.bl_description'] = "フォルダの生のデータを、手動変化します"
     strings['operators.FolderMutate.children.name'] = "子たち"
@@ -454,29 +454,29 @@ elif language == 'ja_JP':
     strings['operators.FolderMutate.icons.description'] = \
         "フォルダの開けているか閉めている場合に、使うアイコンの対（０＝既定、負数＝裏返す）"
     
-    # shape_keys_plus/operators/folder_toggle.py
+    # shape_keys_tools/operators/folder_toggle.py
     strings['operators.FolderToggle.bl_label'] = "開ける・閉める (Expand/Collapse)"
     strings['operators.FolderToggle.bl_description'] = "フォルダの子供を晒すか隠します"
     
-    # shape_keys_plus/operators/folder_ungroup.py
+    # shape_keys_tools/operators/folder_ungroup.py
     strings['operators.FolderUngroup.bl_label'] = "フォルダを解除 (Ungroup Folder)"
     strings['operators.FolderUngroup.bl_description'] = "子たちを削除しないで、このフォルダを削除します"
     
-    # shape_keys_plus/operators/shape_key_add.py
+    # shape_keys_tools/operators/shape_key_add.py
     strings['operators.ShapeKeyAdd.bl_label'] = "シェイプキーを作成 (Add Shape Key)"
     strings['operators.ShapeKeyAdd.bl_description'] = "空のシェイプキーを作成します"
     
-    # shape_keys_plus/operators/shape_key_copy.py
+    # shape_keys_tools/operators/shape_key_copy.py
     strings['operators.ShapeKeyCopy.bl_label'] = "シェイプキーを複製 (Copy Shape Key)"
     strings['operators.ShapeKeyCopy.bl_description'] = "アクティブか選択したシェイプキーを複製します"
     
-    # shape_keys_plus/operators/shape_key_mirror.py
+    # shape_keys_tools/operators/shape_key_mirror.py
     strings['operators.ShapeKeyMirror.bl_label'] = "シェイプキーを鏡像反転 (Mirror Shape Key)"
     strings['operators.ShapeKeyMirror.bl_description'] = "アクティブか選択したシェイプキーをロカルX軸で鏡像反転します"
     strings['operators.ShapeKeyMirror.use_topology.name'] = "トポロジーによる鏡像反転"
     strings['operators.ShapeKeyMirror.use_topology.description'] = "メッシュの両側のトポロジーが一致の場合にための使います"
     
-    # shape_keys_plus/operators/shape_key_move.py
+    # shape_keys_tools/operators/shape_key_move.py
     strings['operators.ShapeKeyMove.bl_label'] = "シェイプキーを移動 (Move Shape Key)"
     strings['operators.ShapeKeyMove.bl_description'] = "列記で、アクティブか選択したシェイプキーを上げる・下ろす移動します"
     strings['operators.ShapeKeyMove.type.items[TOP].name'] = "頂"
@@ -484,7 +484,7 @@ elif language == 'ja_JP':
     strings['operators.ShapeKeyMove.type.items[DOWN].name'] = "下"
     strings['operators.ShapeKeyMove.type.items[BOTTOM].name'] = "底"
     
-    # shape_keys_plus/operators/shape_key_parent.py
+    # shape_keys_tools/operators/shape_key_parent.py
     strings['operators.ShapeKeyParent.bl_label'] = "親を改める (Set Parent)"
     strings['operators.ShapeKeyParent.bl_description'] = "アクティブか選択したシェイプキーの親を改めます"
     strings['operators.ShapeKeyParent.type.items[PARENT].description'] = "フォルダにアクティブシェイプキーを親します。"
@@ -501,41 +501,41 @@ elif language == 'ja_JP':
     strings['operators.ShapeKeyParent.type.items[NEW_SELECTED].description'] = \
         "選択したシェイプキーための、アクティブシェイプキーの上に新親フォルダを作成します。"
     
-    # shape_keys_plus/operators/shape_key_remove.py
+    # shape_keys_tools/operators/shape_key_remove.py
     strings['operators.ShapeKeyRemove.bl_label'] = "シェイプキーを削除 (Remove Shape Key)"
     strings['operators.ShapeKeyRemove.bl_description'] = "アクティブか選択したシェイプキーを削除します"
     
-    # shape_keys_plus/operators/shape_key_select.py
+    # shape_keys_tools/operators/shape_key_select.py
     strings['operators.ShapeKeySelect.bl_label'] = "シェイプキーを選択・選択解除 (Select/Deselect Shape Key)"
     strings['operators.ShapeKeySelect.bl_description'] = "このシェイプキーを選択します"
     
-    # shape_keys_plus/operators/variable_add.py
+    # shape_keys_tools/operators/variable_add.py
     strings['operators.VariableAdd.bl_label'] = "変数を作成 (Add Variable)"
     strings['operators.VariableAdd.bl_description'] = "このドライバのための新変数を作成します"
     
-    # shape_keys_plus/operators/variable_copy.py
+    # shape_keys_tools/operators/variable_copy.py
     strings['operators.VariableCopy.bl_label'] = "変数を複製 (Copy Variable)"
     strings['operators.VariableCopy.bl_description'] = "この変数を複製します"
     
-    # shape_keys_plus/operators/variable_move.py
+    # shape_keys_tools/operators/variable_move.py
     strings['operators.VariableMove.bl_label'] = "変数を移動 (Move Variable)"
     strings['operators.VariableMove.bl_description'] = "列記で、この変数を上げる・下ろす移動します"
     
-    # shape_keys_plus/operators/variable_remove.py
+    # shape_keys_tools/operators/variable_remove.py
     strings['operators.VariableRemove.bl_label'] = "変数を削除 (Remove Variable)"
     strings['operators.VariableRemove.bl_description'] = "ドライバから変数を削除します"
     
-    # shape_keys_plus/panels/copy_customization.py
+    # shape_keys_tools/panels/copy_customization.py
     strings['panels.CopyCustomization.bl_label'] = "調整"
     strings['panels.CopyCustomization.draw.operator[Copy]'] = "複製"
     strings['panels.CopyCustomization.draw.operator[Copy, Mirrored]'] = "鏡像複製"
     strings['panels.CopyCustomization.draw.operator[Copy, Mirrored (Topology)]'] = "鏡像複製（トポロジー）"
     
-    # shape_keys_plus/panels/shape_key_driver.py
+    # shape_keys_tools/panels/shape_key_driver.py
     strings['panels.ShapeKeyDriver.draw.operator[Add Variable]'] = "変数を作成"
     strings['panels.ShapeKeyDriver.draw.operator[Update Driver]'] = "ドライバを更新"
     
-    # shape_keys_plus/panels/shape_keys_plus.py
+    # shape_keys_tools/panels/shape_keys_tools.py
     strings['panels.ShapeKeysPlus.draw.label[Placement]'] = "位置調整"
     strings['panels.ShapeKeysPlus.draw.prop_menu_enum[Add / Copy]'] = "新しい・複製"
     strings['panels.ShapeKeysPlus.draw.prop_menu_enum[Parent]'] = "フォルダまで"
@@ -554,7 +554,7 @@ elif language == 'ja_JP':
     strings['panels.ShapeKeysPlus.draw.label[Range Max]'] = "最大"
     strings['panels.ShapeKeysPlus.draw.label[Relative To]'] = "相対"
     
-    # shape_keys_plus/__init__.py
+    # shape_keys_tools/__init__.py
     strings['AddonPreferences.hide_default.name'] = "既定パネルを隠"
     strings['AddonPreferences.hide_default.description'] = "既定「シェイプキー」パネルを隠します"
     strings['AddonPreferences.default_folder_icon_pair.name'] = "様式"
@@ -562,7 +562,7 @@ elif language == 'ja_JP':
     strings['AddonPreferences.draw.label[Default Folder Icon]'] = "フォルダの既定アイコン"
     strings['AddonPreferences.draw.label[Shape Key Icon]'] = "シェイプキーのアイコン"
     
-    # shape_keys_plus/properties.py
+    # shape_keys_tools/properties.py
     strings['properties.CopyCustomization.use_data.name'] = "データを使う"
     strings['properties.CopyCustomization.use_slider_min.name'] = "範囲最小を使う"
     strings['properties.CopyCustomization.use_slider_max.name'] = "範囲最大を使う"

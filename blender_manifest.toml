@@ -1,19 +1,18 @@
 schema_version = "1.0.0"
-
-id = "pk_shapekey_plusplus"
-version = "4.4.20250604010"
-name = "Shape Keys++"
-tagline = "Tools to work with shape keys"
-maintainer = "Michael Glen Montague, Peter Kaptein"
+id = "posable_characters_workflow"
+version = "4.20261204.1251"
+name = "Posable Characters Workflow"
+tagline = "Tools to simplify the workflow to create posable characters, animals and creartures"
+maintainer = "Peter Kaptein"
 type = "add-on"
-website = "https://github.com/MichaelGlenMontague/shape_keys_plus/wiki"
-tags = ["Object", "Shape Keys"]
+website = "https://github.com/MichaelGlenMontague/shape_keys_tools/wiki"
+tags = ["Object", "Shape Keys", "Armature", "Posing"]
 blender_version_min = "4.2.0"
 license = [
   "SPDX:GPL-2.0-or-later",
 ]
 copyright = [
-  "2016-2025 Thomas Larsson",
+  "2025 ... Peter Kaptein",
 ]
 
 

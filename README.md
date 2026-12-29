@@ -1,6 +1,6 @@
 # Shape Keys+
 Original written by Michael Glen Montague.
-[Find the original here](https://github.com/MichaelGlenMontague/shape_keys_plus)
+[Find the original here](https://github.com/MichaelGlenMontague/shape_keys_tools)
 
 This branch is NOT PRODUCTION READY / is a working proof of concept and made in respect to the original work, as I do not commit changes to an existing repository without prior consent by the maker.
 
@@ -38,7 +38,7 @@ Click-holding or click-dragging on one of the **Add** / **Copy** / **Remove** si
 > View and edit the driver for a shape key’s value directly within the Shape Keys+ panel.
 
 - **Manual Translation**
-> All UI elements are set up for manual translation, with the two current languages being English and Japanese. The language can be configured at any time simply by changing the language property in the shape_keys_plus/config.ini file and restarting Blender.
+> All UI elements are set up for manual translation, with the two current languages being English and Japanese. The language can be configured at any time simply by changing the language property in the shape_keys_tools/config.ini file and restarting Blender.
 
 # Other
 For ***Vertex Groups***, [the ***Vertex Codex*** add-on can be purchased on Gumroad.](https://michaelglenmontague.gumroad.com/l/vertex_codex) 

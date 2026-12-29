@@ -5,7 +5,7 @@ from . import key
 from . import folder
 from . import driver
 
-# Reference to bpy.context.scene.shape_keys_plus.
+# Reference to bpy.context.scene.shape_keys_tools.
 settings = None
-# Reference to bpy.context.preferences.addons['shape_keys_plus'].preferences.
+# Reference to bpy.context.preferences.addons['shape_keys_tools'].preferences.
 preferences = None

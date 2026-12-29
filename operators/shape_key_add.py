@@ -1,7 +1,6 @@
 import bpy
 
-from .. import core
-from .. import memory
+from .. import core, memory
 from ..memory import *
 
 
@@ -38,8 +37,6 @@ class OBJECT_OT_skp_shape_key_add(bpy.types.Operator):
         if activeShapeKeyName:
             tree:PkTree = memory.tree
             activeNode:TreeNode=tree.getNodeByName(activeShapeKeyName)
-
-            
             
             if core.settings.shape_key_auto_parent:
                 if activeNode.isFolder:
@@ -65,6 +62,7 @@ class OBJECT_OT_skp_shape_key_add(bpy.types.Operator):
                 # elif placement == 'BELOW':
                 #     tree.move(newShapeKey.name, 'DOWN')
             
+            tree.mark_dirty()
             tree.update()
         
         obj.active_shape_key_index = key_blocks.find(newShapeKey.name)

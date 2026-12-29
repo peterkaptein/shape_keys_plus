@@ -1,0 +1,26 @@
+schema_version = "1.0.0"
+id = "posable_characters_workflow"
+version = "4.20261204.1251"
+name = "Posable Characters Workflow"
+tagline = "Tools to simplify the workflow to create posable characters, animals and creartures"
+maintainer = "Peter Kaptein"
+type = "add-on"
+website = "https://github.com/MichaelGlenMontague/shape_keys_tools/wiki"
+tags = ["Object", "Shape Keys", "Armature", "Posing"]
+blender_version_min = "4.2.0"
+license = [
+  "SPDX:GPL-2.0-or-later",
+]
+copyright = [
+  "2025 ... Peter Kaptein",
+]
+
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+   ".git*",
+  "/.git/",
+  "runtime/__pycache__/",
+  "runtime/.git/"
+]

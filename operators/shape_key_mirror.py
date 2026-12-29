@@ -1,8 +1,9 @@
 import bpy
 
-from .. import core
-from .. import memory
+from .. import core, memory
 from ..memory import PkTree, TreeNode
+from ..utils.shapekey_flipping import *
+
 
 class OBJECT_OT_skp_shape_key_mirror(bpy.types.Operator):
     bl_idname = 'object.skp_shape_key_mirror'
@@ -14,7 +15,7 @@ class OBJECT_OT_skp_shape_key_mirror(bpy.types.Operator):
     use_topology: bpy.props.BoolProperty(
         name=core.strings['operators.ShapeKeyMirror.use_topology.name'],
         description=core.strings['operators.ShapeKeyMirror.use_topology.description'],
-        default=False)
+        default=False) # type: ignore
     
     @classmethod
     def poll(cls, context):
@@ -32,13 +33,13 @@ class OBJECT_OT_skp_shape_key_mirror(bpy.types.Operator):
         if self.select:
             for key in core.key.get_selected():
                 if core.key.is_folder(key):
-                    for childName in tree.getAncestryNames(key):
+                    for childName in tree.getDescendantsNames(key):
                         buffer.add(childName)
                 else:
                     buffer.add(key.name)
         else:
             if core.key.is_folder(obj.active_shape_key):
-                for childName in tree.getAncestryNames(obj.active_shape_key):
+                for childName in tree.getDescendantsNames(obj.active_shape_key):
                     buffer.add(childName)
             else:
                 buffer.add(obj.active_shape_key.name)
@@ -48,12 +49,7 @@ class OBJECT_OT_skp_shape_key_mirror(bpy.types.Operator):
             key = key_blocks[name]
             obj.active_shape_key_index = key_blocks.find(name)
             bpy.ops.object.shape_key_mirror(use_topology=self.use_topology)
-            
-            if name.endswith(".L"):
-                name = name[:-2] + ".R"
-            elif name.endswith(".R"):
-                name = name[:-2] + ".L"
-            
+
             key.name = name
         
         obj.active_shape_key_index = original_index

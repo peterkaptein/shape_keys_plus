@@ -1,8 +1,9 @@
 import bpy
 
-from .. import core
-from .. import memory
+from .. import core, memory
 from ..memory import *
+from .shape_key_select import deselect_all_keys
+
 
 class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
     bl_idname = 'object.skp_shape_key_parent'
@@ -22,7 +23,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             ('NEW_SELECTED', "", core.strings['operators.ShapeKeyParent.type.items[NEW_SELECTED].description'])
         ),
         default='PARENT',
-        options={'HIDDEN'})
+        options={'HIDDEN'}) # type: ignore
     
     child: bpy.props.StringProperty(options={'HIDDEN'})
     parent: bpy.props.StringProperty(options={'HIDDEN'})
@@ -49,6 +50,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             placement = core.settings.shape_key_parent_placement
             
             parentNode.addChild(childNode)
+            tree.mark_dirty()
             tree.update()
             
             # Highlight Original Key
@@ -61,6 +63,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             
             if parentNode and parentNode.hasParents():
                 tree.rootNode.addChild(childNode)
+                tree.mark_dirty()
                 tree.update()
                 
                 # TODO: placement
@@ -81,6 +84,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
 
             if parentNode.hasParents():
                 parentNode.parent.addChild(childNode)
+                tree.mark_dirty()
                 tree.update()
             
             
@@ -110,6 +114,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             newNode=parentNode.addShapeKeyAsChild(parentShapeKey)
             newNode.addChild(childNode)
 
+            tree.mark_dirty()
             tree.update()
             
             # Highlight Original Key
@@ -124,7 +129,8 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             for name in selectedKeyNames[::{'TOP': -1, 'BOTTOM': 1}[placement]]:
                 nodeToMove=tree.getNodeByName(name)
                 parentNode.addChild(nodeToMove)
-            
+
+            tree.mark_dirty()
             tree.update()
             
             # Highlight Original Key
@@ -148,6 +154,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
                 #     elif placement == 'BELOW' and len(ancestry) > 1:
                 #         tree.move(name, 'DOWN')
             
+            tree.mark_dirty()
             tree.update()
             
             # Highlight Original Key
@@ -172,6 +179,7 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
                 # elif placement == 'BELOW' and len(ancestry) > 1:
                 #     tree.move(name, 'DOWN')
             
+            tree.mark_dirty()
             tree.update()
             
             # Highlight Original Key
@@ -179,24 +187,29 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             
             core.key.reselect(selectedKeyNames)
         elif self.type == 'NEW_SELECTED':
-            tree = memory.tree()
+            tree = memory.tree
             
             # Here, the new key is being added as the parent to the selected key(s).
             # The new key's own parenting works even when Auto Parent is turned off.
             active_key_name = obj.active_shape_key.name
             
             parentShapeKey = core.key.add(type='FOLDER')
+
+            if selectedKeyNames:
+                first=selectedKeyNames[0]
+                parentNode=tree.getNodeByName(first).parent
             
-            # Create new folder and add to parent
-            newFolder=parentNode.addShapeKeyAsChild(parentShapeKey)
-            parentNode.addChild(newFolder)
- 
-            # Add selected to new folder
-            for name in selectedKeyNames:
-                selectedNode=tree.getNodeByName(name)
-                newFolder.addChild(selectedNode)
-            
-            tree.update()
+                # Create new folder and add to parent
+                newFolder=parentNode.addShapeKeyAsChild(parentShapeKey)
+                parentNode.addChild(newFolder)
+    
+                # Add all selected to new folder
+                for name in selectedKeyNames:
+                    selectedNode=tree.getNodeByName(name)
+                    newFolder.addChild(selectedNode)
+                
+                tree.mark_dirty()
+                tree.update()
             
             # Highlight Parent Folder
             obj.active_shape_key_index = key_blocks.find(parentShapeKey.name)
@@ -205,5 +218,6 @@ class OBJECT_OT_skp_shape_key_parent(bpy.types.Operator):
             core.key.select(parentShapeKey, True)
         
         core.utils.show(hidden)
+        deselect_all_keys(context)
         
         return {'FINISHED'}

@@ -1,7 +1,7 @@
 import bpy
 
-from .. import core
-from .. import memory
+from .. import core, memory
+from .shape_key_select import deselect_all_keys
 
 
 class OBJECT_OT_skp_shape_key_move(bpy.types.Operator):
@@ -17,10 +17,10 @@ class OBJECT_OT_skp_shape_key_move(bpy.types.Operator):
             ('UP', core.strings['operators.ShapeKeyMove.type.items[UP].name'], ""),
             ('DOWN', core.strings['operators.ShapeKeyMove.type.items[DOWN].name'], ""),
             ('BOTTOM', core.strings['operators.ShapeKeyMove.type.items[BOTTOM].name'], ""),
-        ))
+        )) # type: ignore
     
     selected: bpy.props.BoolProperty(
-        options={'HIDDEN'})
+        options={'HIDDEN'}) # type: ignore
     
     @classmethod
     def poll(cls, context):
@@ -61,11 +61,13 @@ class OBJECT_OT_skp_shape_key_move(bpy.types.Operator):
             core.key.reselect(selections)
         else:
             tree.moveNode(original_name, self.type)
+            tree.mark_dirty()
             tree.update()
         
         original_index = key_blocks.find(original_name)
         obj.active_shape_key_index = original_index
-        
+
+        deselect_all_keys(context)
         core.utils.show(hidden)
         
         return {'FINISHED'}

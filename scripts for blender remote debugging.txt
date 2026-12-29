@@ -1,0 +1,14 @@
+pip install blender-remote
+
+# Automatically detect Blender path and install the add-on
+blender-remote-cli init
+blender-remote-cli install
+
+# Start in GUI mode (for interactive debugging)
+blender-remote-cli start
+
+# Start in background mode (for automated scripts, no interface)
+blender-remote-cli start --background
+
+
+sk-36319284cd2e4fb0959ed434e87e6c40

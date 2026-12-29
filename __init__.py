@@ -1,44 +1,46 @@
-import bpy
 import bl_ui
+import bpy
 
-from . import core
-
-from . import operators
-from . import menus
-from . import panels
-from . import properties
+from . import core, menus, operators, panels, properties
+from .DAZ_bridge.DAZ_diffemorphic import *
+from .DAZ_helpers.blender_collections.list_object_collections import *
+from .DAZ_helpers.character._panel_character_settings import *
+from .DAZ_helpers.clothing._panel_clothing_fitter import *
+from .DAZ_helpers.filebrowser._panel_filesystem import *
+from .DAZ_helpers.filesystem._presentation_file_browser_functions import (
+    register_file_browser_functions,
+)
+from .DAZ_helpers.filesystem._presentation_list_classes import (
+    register_daz_folders_lists,
+    unregister_daz_folders_lists,
+)
+from .DAZ_helpers.filesystem.file_browser_classes import (
+    register_file_browaer_data_models,
+    unregister_file_browaer_data_models,
+)
+from .DAZ_helpers.ikgenerator._panel_bones_setup_ik import *
+from .DAZ_helpers.ikmanager._panel_bones import *
+from .DAZ_helpers.panel_main import *
+from .DAZ_helpers.posing._panel_armature_IK import *
+from .DAZ_helpers.shapekeys._panel_transfer_shapekeys import *
 from .memory import *
-from .views.shape_keys_ui_list import PK_MESH_UL_shape_keys_plus
-
-# bl_info = {
-#     "name": "Shape Keys++",
-#     "author": "Michael Glen Montague, Peter Kaptein",
-#     "version": (2, 0, 8),
-#     "blender": (2, 93, 0),
-#     "location": "Properties > Object Data > Shape Keys++",
-#     "description": "Adds a panel with extra options for creating, sorting, viewing, and driving shape keys.",
-#     "warning": "",
-#     "doc_url": "https://github.com/MichaelGlenMontague/shape_keys_plus/wiki",
-#     "tracker_url": "https://github.com/MichaelGlenMontague/shape_keys_plus/issues",
-#     "category": "Object"
-# }
-
-# bl_info is parsed before the add-on is loaded, so its translations have to be copied by hand or a script.
-
-# bl_info_en_US = {
-#     "name": "Shape Keys++",
-#     "author": "Michael Glen Montague",
-#     "version": (2, 0, 8),
-#     "blender": (2, 93, 0),
-#     "location": "Properties > Object Data > Shape Keys+",
-#     "description": "Adds a panel with extra options for creating, sorting, viewing, and driving shape keys.",
-#     "warning": "",
-#     "doc_url": "https://github.com/MichaelGlenMontague/shape_keys_plus/wiki",
-#     "tracker_url": "https://github.com/MichaelGlenMontague/shape_keys_plus/issues",
-#     "category": "Object"
-# }
-
-# bl_info_en_US=bl_info
+from .menus.shape_key_other_context_menus import *
+from .operators.rename_flipped_keys import (
+    OBJECT_OT_flip_shapekey_drivers as FlipShapeKeyDrivers,
+)
+from .operators.shape_key_select import (
+    OBJECT_OT_skp_shape_key_bookmark,
+    OBJECT_OT_skp_shape_key_deselect_all,
+)
+from .panels import *
+from .panels.armaturedrivers import (
+    CustomPropertyItem,
+    registerArmatureDriverPanel,
+    unRegisterArmatureDriverPanel,
+)
+from .panels.mute_unmute_bind_button_box import *
+from .utils.class_registration_functions import *
+from .views.shape_keys_ui_list import *
 
 
 class AddonPreferences(bpy.types.AddonPreferences):
@@ -58,29 +60,29 @@ class AddonPreferences(bpy.types.AddonPreferences):
         name=core.strings['AddonPreferences.hide_default.name'],
         description=core.strings['AddonPreferences.hide_default.description'],
         default=True,
-        update=update_hide_default)
+        update=update_hide_default) # type: ignore
     
     default_folder_icon_pair: bpy.props.IntProperty(
         name=core.strings['AddonPreferences.default_folder_icon_pair.name'],
         min=1,
         max=core.folder.icon_pairs[-1][-1],
-        default=1)
+        default=1) # type: ignore
     
     default_folder_swap_icons: bpy.props.BoolProperty(
         name=core.strings['AddonPreferences.default_folder_swap_icons.name'],
-        default=False)
+        default=False) # type: ignore
     
     shape_key_icon: bpy.props.EnumProperty(
         items=[
             (ei.identifier, ei.name, ei.description, ei.icon, ei.value) for
             ei in bpy.types.UILayout.bl_rna.functions['prop'].parameters['icon'].enum_items],
         default='NONE',
-        update=update_shape_key_icon)
+        update=update_shape_key_icon) # type: ignore
     
     shape_key_icon_page: bpy.props.IntProperty(
         min=1,
         max=len(range(0, len(bpy.types.UILayout.bl_rna.functions['prop'].parameters['icon'].enum_items), 10)),
-        default=1)
+        default=1) # type: ignore
     
     def draw(self, context):
         layout = self.layout
@@ -160,7 +162,11 @@ classes = (
     operators.SaveFolderStru,
     operators.RestoreFolderStru,
     operators.FixFolderStrue,
-    
+    operators.MirrorCopyShapeKeys,
+    FlipShapeKeyDrivers,
+    OBJECT_OT_skp_shape_key_bookmark,
+    OBJECT_OT_skp_shape_key_deselect_all,
+
     menus.ShapeKeyParent,
     menus.ShapeKeyParentSelected,
     menus.FolderIcon,
@@ -175,11 +181,14 @@ classes = (
     menus.ShapeKeyRemoveContextMenuSelected,
     menus.ShapeKeyOtherContextMenu,
     menus.ShapeKeyOtherContextMenuSelected,
-    
+    MESH_MT_skp_shape_key_other_context_menu_folders,
+    MESH_MT_skp_shape_key_other_context_menu_select,
+
     panels.ShapeKeysPlus,
     panels.ShapeKeyDriver,
     panels.ShapeKeyIcon,
     panels.CopyCustomization,
+    CustomPropertyItem,
 
     properties.CopyCustomization,
     properties.KeyProperties,
@@ -187,14 +196,18 @@ classes = (
     
     # views
     AddonPreferences,
-    PK_MESH_UL_shape_keys_plus,
+    PK_MESH_UL_shape_keys_tools,
+    PK_MESH_UL_shape_keys_tools_minimized,
 )
 
-
+print("Loaded Shape Keys Plus Addon")
 def register():
     
+    print("Registering Shape Keys Plus Addon")
+    
     for cls in classes:
-        bpy.utils.register_class(cls)
+    
+        register_class(cls)
 
 
     from bpy.props import (
@@ -202,9 +215,9 @@ def register():
                        )
     
     core.preferences = bpy.context.preferences.addons[__name__].preferences
-    bpy.types.Scene.shape_keys_plus = PointerProperty(
+    bpy.types.Scene.shape_keys_tools = PointerProperty(
         type=properties.SceneProperties, name=core.strings['Shape Keys+'])
-    bpy.types.Key.shape_keys_plus = PointerProperty(
+    bpy.types.Key.shape_keys_tools = PointerProperty(
         type=properties.KeyProperties, name=core.strings['Shape Keys+'])
     
     default_panel_exists = hasattr(bpy.types, 'DATA_PT_shape_keys')
@@ -216,18 +229,53 @@ def register():
             pass
     
     # Blender 2.79b, SKP v1.0.x
-    if hasattr(bpy.types, 'OBJECT_PT_skp_shape_keys_plus'):
-        bpy.utils.unregister_class(bpy.types.OBJECT_PT_skp_shape_keys_plus)
+    if hasattr(bpy.types, 'OBJECT_PT_skp_shape_keys_tools'):
+        bpy.utils.unregister_class(bpy.types.OBJECT_PT_skp_shape_keys_tools)
     
     # Blender 2.79b, SKP v1.1.x
-    if hasattr(bpy.types, 'OBJECT_PT_shape_keys_plus'):
-        bpy.utils.unregister_class(bpy.types.OBJECT_PT_shape_keys_plus)
+    if hasattr(bpy.types, 'OBJECT_PT_shape_keys_tools'):
+        bpy.utils.unregister_class(bpy.types.OBJECT_PT_shape_keys_tools)
+
+    register_file_browaer_data_models()
+    register_daz_folders_lists()
+    register_DAZ_main_panel()
+    register_daz_folders_panel()
+    registerArmatureDriverPanel()
+    register_clothingfitter_panel()
+    register_transfer_shapekeys_panel()
+    register_handle_shapekeys_buttonBox()
+    register_transfer_shapekeys_panel()
+    register_bones_setup_ik_panel()
+    register_armature_ik_panel()
+    register_character_settings_panel()
+    register_bones_panel()
+    register_daz_bridge()
+    register_collection_browser()
+    register_file_browser_functions()
+    
+
 
 def unregister():
+    
     for cls in classes[::-1]:
-        bpy.utils.unregister_class(cls)
+        unregister_class(cls)
     
     default_panel_exists = hasattr(bpy.types, 'DATA_PT_shape_keys')
     
     if not default_panel_exists:
         bpy.utils.register_class(bl_ui.properties_data_mesh.DATA_PT_shape_keys)
+
+    unregister_DAZ_main_panel()
+    unRegisterArmatureDriverPanel()
+    unregister_clothingfitter_panel()
+    unregister_transfer_shapekeys_panel()
+    unregister_handle_shapekeys_buttonBox()
+    unregister_armature_ik_panel()
+    unregister_character_settings_panel()
+    unregister_bones_panel()
+    unregister_daz_bridge()
+    unregister_daz_folders_panel()
+    unregister_collection_browser()
+    unregister_bones_setup_ik_panel()
+    unregister_daz_folders_lists()
+    unregister_file_browaer_data_models()

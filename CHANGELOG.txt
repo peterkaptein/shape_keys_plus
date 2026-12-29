@@ -50,7 +50,7 @@ PK v0.0.1
         - Check and create a new NodeTree if another object is selected
 
 Original by Michael Glen Montague
-https://github.com/MichaelGlenMontague/shape_keys_plus
+https://github.com/MichaelGlenMontague/shape_keys_tools
 v2.0.3 - Sept 16 2024
     - PATCH
         • Allowed add-on to be installed directly from a git clone.
@@ -67,9 +67,9 @@ v2.0.0
     - MAJOR
         • The add-on now utilizes a robust tree hierarchy internally, so folders can be multi-selected.
         • Extended the "Copy Shape Key" operator to copy drivers and, optionally, override specific properties.
-        • The add-on has been organized into multiple Python modules under the `shape_keys_plus` package.
+        • The add-on has been organized into multiple Python modules under the `shape_keys_tools` package.
         • The add-on has been fully translated to Japanese.
-            To add/modify translations, see the Japanese implementation in `shape_keys_plus/core/translations.py`.
+            To add/modify translations, see the Japanese implementation in `shape_keys_tools/core/translations.py`.
 
     - MINOR
         • The "Mirror Shape Key" operator has been replaced with one that's compatible with folders and multi-selection.

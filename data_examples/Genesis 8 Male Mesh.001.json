@@ -1,0 +1,468 @@
+{
+    "daz_importer": {
+        "legacy": 0,
+        "DazRotMode": "XYZ",
+        "DazId": "/animals/am/chimpanzee/standard%20figures/chimpanzee%20-%20black%20with%20pink%20skin.duf#geometry",
+        "DazUrl": "/data/DAZ 3D/Genesis 8/Male/Genesis8Male.dsf#geometry",
+        "DazFigure": "/data/DAZ 3D/Genesis 8/Male/Genesis8Male.dsf#Genesis8Male",
+        "DazScene": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/animals/am/chimpanzee/standard figures/chimpanzee - black with pink skin.duf",
+        "DazScale": 0.009999999776482582,
+        "DazOrient": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "DazCenter": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "DazConforms": 0,
+        "DazMesh": "Genesis8-male",
+        "DazCollision": 1,
+        "DazMorphUrls": [
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/DAZ 3D/Genesis 8/Male/Morphs/DAZ 3D/Head/PHMEyelashesCurl.dsf",
+                "morphset": "Baked",
+                "text": "PHMEyelashesCurl",
+                "category": "",
+                "bodypart": "BAKED"
+            },
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/DAZ 3D/Genesis 8/Male/Morphs/DAZ 3D/Head/PHMEyelashesLengthLower.dsf",
+                "morphset": "Baked",
+                "text": "PHMEyelashesLengthLower",
+                "category": "",
+                "bodypart": "BAKED"
+            },
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/DAZ 3D/Genesis 8/Male/Morphs/DAZ 3D/Head/PHMEyelashesLengthUpper.dsf",
+                "morphset": "Baked",
+                "text": "PHMEyelashesLengthUpper",
+                "category": "",
+                "bodypart": "BAKED"
+            },
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/daz 3d/genesis 8/male/morphs/alessandro_am/chimpanzee 8/chimpanzee8-slenderface.dsf",
+                "morphset": "Custom",
+                "text": "Chimpanzee8-SlenderFace",
+                "category": "Shapes",
+                "bodypart": "Custom"
+            },
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/daz 3d/genesis 8/male/morphs/alessandro_am/chimpanzee 8/chimpanzee8floppyears.dsf",
+                "morphset": "Custom",
+                "text": "Chimpanzee8FloppyEars",
+                "category": "Shapes",
+                "bodypart": "Custom"
+            },
+            {
+                "name": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/daz 3d/genesis 8/male/morphs/alessandro_am/chimpanzee 8/genesis8chimpanzeemorph.dsf",
+                "morphset": "Custom",
+                "text": "Genesis8ChimpanzeeMorph",
+                "category": "Shapes",
+                "bodypart": "Custom"
+            }
+        ]
+    },
+    "cycles": {},
+    "mesh_data_daz_importer": {
+        "legacy": 0,
+        "DazMaterialSets": [
+            {
+                "name": "Skin",
+                "names": [
+                    {
+                        "name": "Arms"
+                    },
+                    {
+                        "name": "Ears"
+                    },
+                    {
+                        "name": "Face"
+                    },
+                    {
+                        "name": "Legs"
+                    },
+                    {
+                        "name": "Torso"
+                    }
+                ]
+            },
+            {
+                "name": "Nails",
+                "names": [
+                    {
+                        "name": "Fingernails"
+                    },
+                    {
+                        "name": "Toenails"
+                    }
+                ]
+            },
+            {
+                "name": "Skin-Lips-Nails",
+                "names": [
+                    {
+                        "name": "Arms"
+                    },
+                    {
+                        "name": "Ears"
+                    },
+                    {
+                        "name": "Face"
+                    },
+                    {
+                        "name": "Fingernails"
+                    },
+                    {
+                        "name": "Legs"
+                    },
+                    {
+                        "name": "Lips"
+                    },
+                    {
+                        "name": "Toenails"
+                    },
+                    {
+                        "name": "Torso"
+                    }
+                ]
+            }
+        ],
+        "DazFingerPrint": "16384-32538-16196",
+        "DazGraftData": [
+            {
+                "name": "Genesis8Male",
+                "s": "/data/daz%203d/genesis%208/male",
+                "i": 16384
+            }
+        ],
+        "DazPolygonGroup": [
+            {
+                "name": "Head",
+                "a": 0
+            },
+            {
+                "name": "LowerJaw",
+                "a": 1
+            },
+            {
+                "name": "UpperJaw",
+                "a": 2
+            },
+            {
+                "name": "lShin",
+                "a": 3
+            },
+            {
+                "name": "lThigh",
+                "a": 4
+            },
+            {
+                "name": "lFoot",
+                "a": 5
+            },
+            {
+                "name": "lToe",
+                "a": 6
+            },
+            {
+                "name": "rShin",
+                "a": 7
+            },
+            {
+                "name": "rThigh",
+                "a": 8
+            },
+            {
+                "name": "rFoot",
+                "a": 9
+            },
+            {
+                "name": "rToe",
+                "a": 10
+            },
+            {
+                "name": "NeckUpper",
+                "a": 11
+            },
+            {
+                "name": "ChestUpper",
+                "a": 12
+            },
+            {
+                "name": "Neck",
+                "a": 13
+            },
+            {
+                "name": "Hip",
+                "a": 14
+            },
+            {
+                "name": "Abdomen",
+                "a": 15
+            },
+            {
+                "name": "AbdomenUpper",
+                "a": 16
+            },
+            {
+                "name": "lCollar",
+                "a": 17
+            },
+            {
+                "name": "Chest",
+                "a": 18
+            },
+            {
+                "name": "rCollar",
+                "a": 19
+            },
+            {
+                "name": "Tongue",
+                "a": 20
+            },
+            {
+                "name": "lThumb1",
+                "a": 21
+            },
+            {
+                "name": "lHand",
+                "a": 22
+            },
+            {
+                "name": "lIndex1",
+                "a": 23
+            },
+            {
+                "name": "lIndex2",
+                "a": 24
+            },
+            {
+                "name": "lMid2",
+                "a": 25
+            },
+            {
+                "name": "lMid1",
+                "a": 26
+            },
+            {
+                "name": "lPinky2",
+                "a": 27
+            },
+            {
+                "name": "lPinky1",
+                "a": 28
+            },
+            {
+                "name": "lThumb3",
+                "a": 29
+            },
+            {
+                "name": "lThumb2",
+                "a": 30
+            },
+            {
+                "name": "lRing2",
+                "a": 31
+            },
+            {
+                "name": "lRing1",
+                "a": 32
+            },
+            {
+                "name": "lShoulder",
+                "a": 33
+            },
+            {
+                "name": "lForearm",
+                "a": 34
+            },
+            {
+                "name": "lIndex3",
+                "a": 35
+            },
+            {
+                "name": "lMid3",
+                "a": 36
+            },
+            {
+                "name": "lRing3",
+                "a": 37
+            },
+            {
+                "name": "lPinky3",
+                "a": 38
+            },
+            {
+                "name": "rThumb1",
+                "a": 39
+            },
+            {
+                "name": "rHand",
+                "a": 40
+            },
+            {
+                "name": "rIndex1",
+                "a": 41
+            },
+            {
+                "name": "rIndex2",
+                "a": 42
+            },
+            {
+                "name": "rMid2",
+                "a": 43
+            },
+            {
+                "name": "rMid1",
+                "a": 44
+            },
+            {
+                "name": "rPinky2",
+                "a": 45
+            },
+            {
+                "name": "rPinky1",
+                "a": 46
+            },
+            {
+                "name": "rThumb3",
+                "a": 47
+            },
+            {
+                "name": "rThumb2",
+                "a": 48
+            },
+            {
+                "name": "rRing2",
+                "a": 49
+            },
+            {
+                "name": "rRing1",
+                "a": 50
+            },
+            {
+                "name": "rShoulder",
+                "a": 51
+            },
+            {
+                "name": "rForearm",
+                "a": 52
+            },
+            {
+                "name": "rIndex3",
+                "a": 53
+            },
+            {
+                "name": "rMid3",
+                "a": 54
+            },
+            {
+                "name": "rRing3",
+                "a": 55
+            },
+            {
+                "name": "rPinky3",
+                "a": 56
+            },
+            {
+                "name": "lPectoral",
+                "a": 57
+            },
+            {
+                "name": "rPectoral",
+                "a": 58
+            },
+            {
+                "name": "lEye",
+                "a": 59
+            },
+            {
+                "name": "rEye",
+                "a": 60
+            }
+        ],
+        "DazMaterialGroup": [
+            {
+                "name": "Face",
+                "a": 0
+            },
+            {
+                "name": "Lips",
+                "a": 1
+            },
+            {
+                "name": "Teeth",
+                "a": 2
+            },
+            {
+                "name": "Torso",
+                "a": 3
+            },
+            {
+                "name": "Ears",
+                "a": 4
+            },
+            {
+                "name": "Legs",
+                "a": 5
+            },
+            {
+                "name": "EyeSocket",
+                "a": 6
+            },
+            {
+                "name": "Mouth",
+                "a": 7
+            },
+            {
+                "name": "Arms",
+                "a": 8
+            },
+            {
+                "name": "Pupils",
+                "a": 9
+            },
+            {
+                "name": "EyeMoisture",
+                "a": 10
+            },
+            {
+                "name": "Fingernails",
+                "a": 11
+            },
+            {
+                "name": "Cornea",
+                "a": 12
+            },
+            {
+                "name": "Irises",
+                "a": 13
+            },
+            {
+                "name": "Sclera",
+                "a": 14
+            },
+            {
+                "name": "Toenails",
+                "a": 15
+            }
+        ],
+        "DazVertexCount": 0,
+        "DazMorphFiles": [
+            {
+                "name": "Chimpanzee",
+                "s": "/home/peterkaptein/mnt/Library/3d/daz 3d/studio/my library/data/daz 3d/genesis 8/male/morphs/alessandro_am/chimpanzee 8/genesis8chimpanzeemorph.dsf",
+                "b": 0
+            }
+        ],
+        "DazBodyPart": [
+            {
+                "name": "Chimpanzee",
+                "s": "Custom"
+            }
+        ]
+    }
+}

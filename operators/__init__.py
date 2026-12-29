@@ -18,4 +18,5 @@ from .variable_remove import DRIVER_OT_skp_variable_remove as VariableRemove
 from .saverestorefolserstructure import SaveFolderStrue as SaveFolderStru
 from .saverestorefolserstructure import RestoreFolderStrue as RestoreFolderStru
 from .saverestorefolserstructure import FixFolderStrue as FixFolderStrue
-
+from .rename_flipped_keys import OBJECT_OT_flip_shapekey_drivers as FlipShapeKeyDrivers
+from .mirrorcopy_shapekeys import OBJECT_OT_mirrorcopy_shapekeys as MirrorCopyShapeKeys
