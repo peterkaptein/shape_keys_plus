@@ -40,7 +40,7 @@ class BONE_PT_bones_ik_setup_panel(bpy.types.Panel):
 
         arm = get_armature()
 
-        USER_FILES_BROWSER.draw_filebrowser(context,layout)
+        USER_FILES_BROWSER.present_filebrowser(context,layout)
 
         layout.operator(
             "bone.save_ik_definitions", text="Save IK Definitions", icon="FILE_TICK"

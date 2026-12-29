@@ -20,6 +20,7 @@ from .DAZ_helpers.filesystem.file_browser_classes import (
 )
 from .DAZ_helpers.ikgenerator._panel_bones_setup_ik import *
 from .DAZ_helpers.ikmanager._panel_bones import *
+from .DAZ_helpers.ikmanager._panel_issue_analyzer import registerIKissueScanner, unregisterIKissueScanner
 from .DAZ_helpers.panel_main import *
 from .DAZ_helpers.posing._panel_armature_IK import *
 from .DAZ_helpers.shapekeys._panel_transfer_shapekeys import *
@@ -252,6 +253,7 @@ def register():
     register_daz_bridge()
     register_collection_browser()
     register_file_browser_functions()
+    registerIKissueScanner()
     
 
 
@@ -279,3 +281,4 @@ def unregister():
     unregister_bones_setup_ik_panel()
     unregister_daz_folders_lists()
     unregister_file_browaer_data_models()
+    unregisterIKissueScanner()

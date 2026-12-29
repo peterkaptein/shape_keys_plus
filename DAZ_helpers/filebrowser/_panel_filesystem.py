@@ -34,7 +34,7 @@ class FILE_PT_DAZ_Assets_library_panel(bpy.types.Panel):
 
         layout.operator("object.load_daz_chimp")
 
-        DAZ_BROWSER.draw_filebrowser(context,layout)
+        DAZ_BROWSER.present_filebrowser(context,layout)
 
 classes = (
     UIList_BaseContent,

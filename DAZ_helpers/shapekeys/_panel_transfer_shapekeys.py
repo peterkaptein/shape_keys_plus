@@ -22,6 +22,7 @@ from .fix_shapekeys.fix_vertex_positions import (
     shapekeys_fix_limb_positions,
 )
 from .preview_region import remove_preview
+from .shapekey_extract_functions import bake_current_shape, extract_shape_delta
 from .shapekey_transfer_functions import *
 from .supersmooth_old_A import (
     get_selected_vertex_group_name,
@@ -90,7 +91,7 @@ class ShapekeyTransferPanel(bpy.types.Panel):
 
             # Define sources
             MORPH_FILES_BROWSER.text_change_method = handle_text_change
-            MORPH_FILES_BROWSER.draw_filebrowser(context, layout)
+            MORPH_FILES_BROWSER.present_filebrowser(context, layout)
 
         if not target_shape_key or target_shape_key.name == "Basis":
             layout.label(text="Select a shape key")
@@ -118,6 +119,21 @@ class ShapekeyTransferPanel(bpy.types.Panel):
             panel.label(text="Fix/adjust head:")
             panel.operator("object.shapekey_scale_head", icon="CURVE_NCIRCLE")
             panel.operator("object.shapekey_fix_face", icon="PIVOT_CURSOR")
+
+        if (
+            target_shape_key
+            and target_shape_key.name != "Basis"
+            and (
+                panel := create_panel(
+                    layout,
+                    panel_id="djio00oosmoooidio",
+                    panel_name="Extract and bake shape keys",
+                    icon="MOD_SMOOTH",
+                )
+            )
+        ):
+            panel.operator("object.shapekey_extract_from_source", icon="PIVOT_CURSOR")
+            panel.operator("object.shapekey_extract_from_self", icon="PIVOT_CURSOR")
 
         if (
             target_shape_key
@@ -356,6 +372,51 @@ class ShapekeyFixJointsOperator(bpy.types.Operator):
         active_shape_key = context.object.active_shape_key
 
         shapekeys_fix_limb_positions(selected_object, active_shape_key)
+
+        return {"FINISHED"}
+
+class ShapekeyExtractFromSourceMeshOperator(bpy.types.Operator):
+    """Transfer non-duplicate shapekeys from selected source objects to the active target object."""
+
+    bl_idname = "object.shapekey_extract_from_source"
+    bl_label = "Extract target shape to shapekey"
+    bl_description = (
+        "Extracts shape key from a given mesh. Handy when you have characters without shape eky info"
+    )
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(self, context):
+        selected_shapekey = context.object.active_shape_key
+        return selected_shapekey
+
+    def execute(self, context):
+
+        target_obj = get_selected_mesh()
+        source_obj = getClothingMeshes()[0]
+        extract_shape_delta(source_obj, target_obj, shape_key_name="Delta_A")
+
+        return {"FINISHED"}
+
+class ShapekeyExtractFromSelfOperator(bpy.types.Operator):
+    """Transfer non-duplicate shapekeys from selected source objects to the active target object."""
+
+    bl_idname = "object.shapekey_extract_from_self"
+    bl_label = "Bake current shape as new shape key"
+    bl_description = (
+        "Extracts shape key from a given mesh. Handy when you have characters without shape eky info"
+    )
+    bl_options = {"REGISTER", "UNDO"}
+
+    @classmethod
+    def poll(self, context):
+        selected_shapekey = context.object.active_shape_key
+        return selected_shapekey
+
+    def execute(self, context):
+
+        selected_object = get_selected_mesh()
+        bake_current_shape(selected_object, shape_key_name="Baked", apply_existing=False)
 
         return {"FINISHED"}
 
@@ -650,7 +711,10 @@ classes = (
     ShapekeyApplyLaplacianSmootOperator,
     ShapekeySmooth_overlapping_facesOperator,
     ShapekeySmooth_selected_regionOperator,
-    ShapekeySmooth_overlapping_previewOperator
+    ShapekeySmooth_overlapping_previewOperator,
+    ShapekeyExtractFromSourceMeshOperator,
+    ShapekeyExtractFromSelfOperator
+
 )
 
 

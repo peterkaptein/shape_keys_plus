@@ -54,3 +54,78 @@ def set_location_if_changed(obj, location, eps=1e-6):
 
     obj.location = new
     return True
+
+
+import bpy
+
+
+def show_bone_constraints_panel(armature_obj=None, bone_name=None):
+    """
+    Switch the Properties editor to the Bone Constraints tab.
+
+    The Bone Constraints tab is only valid when:
+      - The active object is an ARMATURE
+      - We're in POSE mode
+      - A bone is active (armature.data.bones.active is set)
+
+    Args:
+        armature_obj: Armature object (optional — uses active object if None)
+        bone_name:    Bone to make active (optional — keeps current active bone)
+
+    Returns:
+        True if the context switch was applied, False otherwise.
+    """
+    # --- Resolve armature ---
+    if armature_obj is None:
+        armature_obj = bpy.context.active_object
+    if armature_obj is None or armature_obj.type != 'ARMATURE':
+        return False
+
+    # --- Ensure the armature is the active object ---
+    if bpy.context.view_layer.objects.active != armature_obj:
+        bpy.context.view_layer.objects.active = armature_obj
+
+    # --- Ensure Pose Mode ---
+    if bpy.context.mode != 'POSE':
+        try:
+            bpy.ops.object.mode_set(mode='POSE')
+        except RuntimeError:
+            return False
+
+    # --- Ensure a bone is active (Bone Constraints tab needs one) ---
+    if bone_name is not None:
+        bone = armature_obj.data.bones.get(bone_name)
+        if bone is None:
+            return False
+        armature_obj.data.bones.active = bone
+
+    if armature_obj.data.bones.active is None:
+        # No active bone — pick the first one so the tab can show
+        if len(armature_obj.data.bones) == 0:
+            return False
+        armature_obj.data.bones.active = armature_obj.data.bones[0]
+
+    # --- Find the Properties editor and switch its context ---
+    if bpy.context.screen is None:
+        return False  # background mode
+
+    switched = False
+    for area in bpy.context.screen.areas:
+        if area.type != 'PROPERTIES':
+            continue
+        space = area.spaces.active
+        try:
+            space.context = 'BONE_CONSTRAINT'
+            switched = True
+        except (TypeError, AttributeError):
+            # Some builds expose it under a different name; try fallbacks
+            for ctx in ('BONE_CONSTRAINT', 'CONSTRAINT', 'BONE'):
+                try:
+                    space.context = ctx
+                    switched = True
+                    break
+                except (TypeError, AttributeError):
+                    continue
+        area.tag_redraw()
+
+    return switched

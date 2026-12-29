@@ -453,7 +453,7 @@ class BaseListManager:
 
         return None
 
-    def is_initialized(self,context):
+    def is_initialized(self, context):
         return self.get_list_content(context)
 
     def get_list_content(self, context):
@@ -520,7 +520,7 @@ class BaseFileBrowser(BaseListManager):
     # Class level var
     folders_structure_cache = FileBrowserCache()
     browsers: dict = {}
-    root_dir:str
+    root_dir: str
 
     @classmethod
     def register(cls, browsers: list[I_FileBrowser]):
@@ -534,18 +534,20 @@ class BaseFileBrowser(BaseListManager):
 
         return cls.browsers[browser_id]
 
-    def initialize_root_dir(self,root_dir):
+    def initialize_root_dir(self, root_dir):
 
-        if root_dir==self.root_dir:
+        if not hasattr(self, "root_dir"):
+            self.root_dir = ""
+            return
+
+        if root_dir == self.root_dir:
             # Already done
-            return 
-        
+            return
+
         if root_dir:
             # eDefer to timer so we can set vale
             bpy.app.timers.register(
-                lambda: self.refresh_folders(
-                    root_dir, search_depth=0
-                ),
+                lambda: self.refresh_folders(root_dir, search_depth=0),
                 first_interval=0.5,
             )
 
@@ -580,7 +582,9 @@ class BaseFileBrowser(BaseListManager):
 
     def draw_filebrowser(self, context, layout):
         draw_file_browser(
-            context, layout, self.get_filebrowser_id(), self
+            layout,
+            self,
+            self.get_filebrowser_id(),
         )
 
     def draw_imagebrowser(self, context, layout):
@@ -606,7 +610,7 @@ class BaseFileBrowser(BaseListManager):
     def set_drawmethod(self, draw_browser_method):
         self._draw_browser_method = draw_browser_method
 
-    def draw_filebrowser(self, context, layout):
+    def present_filebrowser(self, context, layout):
         if self._draw_browser_method:
             self._draw_browser_method(context, layout, self)
 

@@ -1,8 +1,10 @@
+import re
+
 import bpy
 
+from ...DAZ_helpers.utils.selected_object_functions import *
 from .blender_environment_functions import *
 from .blender_object_checks_functions import can_move
-from ...DAZ_helpers.utils.selected_object_functions import *
 
 
 def create_panel(layout,panel_id,panel_name,icon=None, default_closed=True):
@@ -178,3 +180,47 @@ def on_depsgraph_update(scene, depsgraph):
 
 def register_drag_drop_handler():
     bpy.app.handlers.depsgraph_update_post.append(on_depsgraph_update)
+
+
+
+def draw_sentences_to_multiline(text,layout=None, wrap_width=None):
+
+    if not text:
+        return ""
+
+    # Split on sentence terminators (. ! ?) followed by whitespace or end.
+    # Keeps the terminator with the sentence, ignores decimals like "3.14".
+    parts = re.split(r'(?<=[.!?])\s+', text.strip())
+
+    lines=[p for p in parts if p]
+
+    if wrap_width:
+        lines = []
+        for sentence in parts:
+            if not sentence:
+                continue
+            lines.extend(_wrap_sentence(sentence, wrap_width))
+
+    if layout:
+        for line in lines:
+            layout.label(text=line)
+
+    return lines
+
+
+def _wrap_sentence(sentence, width):
+    """Word-wrap a single sentence to `width` characters per line."""
+    words = sentence.split(" ")
+    if not words:
+        return [sentence]
+
+    lines = []
+    current = words[0]
+    for word in words[1:]:
+        if len(current) + 1 + len(word) <= width:
+            current += " " + word
+        else:
+            lines.append(current)
+            current = word
+    lines.append(current)
+    return lines

@@ -69,7 +69,7 @@ class VIEW3D_PT_clothingfit_manager(bpy.types.Panel):
                 panel_name="Load DAZ clothing",
                 icon="FILE_FOLDER",
             ):
-                DAZ_CLOTHING_BROWSER.draw_filebrowser(context, panel)
+                DAZ_CLOTHING_BROWSER.present_filebrowser(context, panel)
 
 
             if not selectedCLothing:
